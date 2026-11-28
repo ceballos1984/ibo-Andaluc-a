@@ -13,7 +13,7 @@ main{padding:20px}
 .item{background:#24334d;padding:25px;border-radius:12px}
 section{margin-top:25px;background:#18243a;padding:20px;border-radius:12px}
 input{width:90%;padding:12px;margin:8px}
-button{padding:14px;background:#007f68;color:white;border:0;border-radius:8px}
+button{padding:14px;background:#007f68;color:white;border:0;border-radius:8px;margin:5px}
 video{width:100%;margin-top:15px}
 </style>
 </head>
@@ -31,36 +31,51 @@ video{width:100%;margin-top:15px}
 <div class="item">⭐ Favoritos</div>
 <div class="item">📅 Guía EPG</div>
 </div>
+
 <section>
-<h2>Reproductor de prueba</h2>
-<input id="url" placeholder="Dirección del vídeo">
+<h2>Cargar lista IPTV</h2>
+<input type="file" id="archivoM3U" accept=".m3u,.m3u8">
 <br>
-<button onclick="playVideo()">Reproducir</button>
+<button onclick="cargarM3U()">Cargar canales</button>
+<div id="canales"></div>
+</section>
+
+<section>
+<h2>Reproductor</h2>
 <video id="player" controls playsinline></video>
 <p id="msg"></p>
 </section>
 </main>
+
+<script src="iptv.js"></script>
 <script>
-function playVideo(){
-let url=document.getElementById('url').value.trim();
-let player=document.getElementById('player');
-if(!url){
-document.getElementById('msg').textContent='Introduce una dirección';
+function cargarM3U(){
+const archivo=document.getElementById('archivoM3U').files[0];
+if(!archivo){
+document.getElementById('msg').textContent='Selecciona una lista M3U';
 return;
 }
-player.src=url;
-player.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir');
-}
-</script>function cargarM3U(){
-const archivo=document.getElementById('lista').files[0];
-if(!archivo)return;
 const lector=new FileReader();
 lector.onload=function(){
-const lineas=lector.result.split(/\r?\n/);
-const canales=lineas.filter(x=>x.startsWith('#EXTINF'));
+const canales=leerListaM3U(lector.result);
+const zona=document.getElementById('canales');
+zona.innerHTML='';
+canales.forEach(c=>{
+const boton=document.createElement('button');
+boton.textContent=c.nombre;
+boton.style.display='block';
+boton.style.width='100%';
+boton.onclick=function(){
+const p=document.getElementById('player');
+p.src=c.url;
+p.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir este canal');
+};
+zona.appendChild(boton);
+});
 document.getElementById('msg').textContent='Canales encontrados: '+canales.length;
 };
 lector.readAsText(archivo);
 }
+</script>
 </body>
 </html>
