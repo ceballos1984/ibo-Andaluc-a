@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,83 +8,167 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090e19;color:white;font-family:Arial}
-header{height:75px;background:#111c30;display:flex;align-items:center;padding:20px;justify-content:space-between}
-h1{color:#00d9a5;margin:0;font-size:25px}
-main{display:flex;min-height:calc(100vh - 75px)}
-nav{width:190px;background:#111827;padding:15px}
-nav button{width:100%;margin:7px 0;padding:16px;text-align:left;background:#202d43;color:white;border:0;border-radius:8px;font-size:15px}
-nav button:focus,button:hover{background:#007f68}
+header{background:#111c30;padding:20px}
+h1,h2{color:#00d9a5}
+main{display:flex;min-height:90vh}
+nav{width:180px;background:#111827;padding:12px}
+button{cursor:pointer}
+nav button,.grupo{
+display:block;width:100%;padding:14px;margin:6px 0;
+background:#202d43;color:white;border:0;border-radius:8px;text-align:left
+}
 .content{flex:1;padding:20px;min-width:0}
-h2{color:#00d9a5}
-textarea{width:100%;height:100px;background:#17243a;color:white;padding:12px;border:1px solid #34445e;border-radius:8px}
-.action{background:#007f68;color:white;border:0;padding:13px 20px;border-radius:8px;margin:10px 0}
-#canales{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.canal{background:#202d43;color:white;border:0;border-radius:8px;padding:18px;text-align:left}
-video{width:100%;max-height:65vh;background:black;margin-top:15px;border-radius:10px}
+textarea{width:100%;height:110px;background:#17243a;color:white;padding:12px}
+.action{background:#007f68;color:white;border:0;padding:14px;border-radius:8px;margin:10px 0}
+#grupos{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+#canales{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.canal{display:flex;align-items:center;justify-content:space-between;background:#202d43;color:white;border:0;padding:14px;border-radius:8px;text-align:left}
+.estrella{background:#34445c;color:#ffd700;border:0;border-radius:6px;padding:8px;font-size:22px}
+video{width:100%;max-height:60vh;background:black;margin-top:20px}
 #msg{color:#00d9a5}
 @media(max-width:600px){
 main{display:block}
-nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
-nav button{margin:0}
+nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}
 .content{padding:12px}
 }
 </style>
 </head>
 <body>
-<header>
-<h1>IBO ANDALUCÍA</h1>
-<span>MI IPTV</span>
-</header>
+<header><h1>IBO ANDALUCÍA</h1></header>
 <main>
 <nav>
-<button onclick="mostrar('inicio')">🏠 Inicio</button>
-<button onclick="mostrar('tv')">📺 Televisión</button>
-<button onclick="mostrar('peliculas')">🎬 Películas</button>
-<button onclick="mostrar('series')">📚 Series</button>
-<button onclick="mostrar('favoritos')">⭐ Favoritos</button>
-<button onclick="mostrar('epg')">📅 Guía TV</button>
+<button onclick="mostrar('Inicio')">🏠 Inicio</button>
+<button onclick="mostrar('Televisión')">📺 Televisión</button>
+<button onclick="mostrar('Películas')">🎬 Películas</button>
+<button onclick="mostrar('Series')">📚 Series</button>
+<button onclick="mostrar('Favoritos')">⭐ Favoritos</button>
+<button onclick="mostrar('Guía TV')">📅 Guía TV</button>
 </nav>
+
 <div class="content">
 <h2 id="titulo">Bienvenido a IBO Andalucía</h2>
-<p>Carga tu lista IPTV para comenzar.</p>
-<textarea id="lista" placeholder="#EXTM3U"></textarea>
-<br>
+<textarea id="lista" placeholder="Pega aquí tu lista M3U"></textarea>
 <button class="action" onclick="cargarM3U()">Cargar lista IPTV</button>
 <p id="msg"></p>
+<div id="grupos"></div>
 <div id="canales"></div>
 <video id="player" controls playsinline></video>
 </div>
 </main>
+
 <script>
-function mostrar(seccion){
-const nombres={inicio:'Inicio',tv:'Televisión',peliculas:'Películas',series:'Series',favoritos:'Favoritos',epg:'Guía TV'};
-document.getElementById('titulo').textContent=nombres[seccion];
+let canales=[];
+let grupoActual='Todos';
+let vista='Inicio';
+let favoritos=JSON.parse(localStorage.getItem('iboFavoritos')||'[]');
+
+function mostrar(nombre){
+vista=nombre;
+document.getElementById('titulo').textContent=nombre;
+document.getElementById('grupos').innerHTML='';
+if(nombre==='Favoritos'){
+mostrarCanales();
+}else if(nombre==='Televisión'||nombre==='Inicio'){
+grupoActual='Todos';
+mostrarGrupos();
+mostrarCanales();
+}else{
+document.getElementById('canales').innerHTML='';
 }
+}
+
 function cargarM3U(){
-const texto=document.getElementById('lista').value;
-const lineas=texto.split(/\r?\n/);
-const zona=document.getElementById('canales');
-zona.innerHTML='';
-let total=0;
+const lineas=document.getElementById('lista').value.split(/\r?\n/);
+canales=[];
 for(let i=0;i<lineas.length;i++){
 if(lineas[i].startsWith('#EXTINF')){
-const nombre=lineas[i].split(',').pop().trim();
+const info=lineas[i];
+const nombre=info.split(',').pop().trim();
+const grupo=(info.match(/group-title="([^"]*)"/i)||[])[1]||'Otros';
 const url=(lineas[i+1]||'').trim();
-if(url && !url.startsWith('#')){
-const boton=document.createElement('button');
-boton.className='canal';
-boton.textContent='📺 '+nombre;
-boton.onclick=()=>{
+if(url&&!url.startsWith('#')){
+canales.push({nombre,grupo,url});
+}
+}
+}
+vista='Televisión';
+grupoActual='Todos';
+document.getElementById('titulo').textContent='Televisión';
+mostrarGrupos();
+mostrarCanales();
+document.getElementById('msg').textContent='Canales encontrados: '+canales.length;
+}
+
+function mostrarGrupos(){
+const zona=document.getElementById('grupos');
+zona.innerHTML='';
+const grupos=['Todos',...new Set(canales.map(c=>c.grupo))];
+grupos.forEach(g=>{
+const b=document.createElement('button');
+b.className='grupo';
+b.style.width='auto';
+b.textContent=g;
+b.onclick=()=>{
+grupoActual=g;
+vista='Televisión';
+mostrarCanales();
+};
+zona.appendChild(b);
+});
+}
+
+function guardarFavoritos(){
+localStorage.setItem('iboFavoritos',JSON.stringify(favoritos));
+}
+
+function cambiarFavorito(url){
+if(favoritos.includes(url)){
+favoritos=favoritos.filter(x=>x!==url);
+}else{
+favoritos.push(url);
+}
+guardarFavoritos();
+mostrarCanales();
+}
+
+function mostrarCanales(){
+const zona=document.getElementById('canales');
+zona.innerHTML='';
+let lista=canales;
+
+if(vista==='Favoritos'){
+lista=canales.filter(c=>favoritos.includes(c.url));
+}else{
+lista=canales.filter(c=>grupoActual==='Todos'||c.grupo===grupoActual);
+}
+
+lista.forEach(c=>{
+const tarjeta=document.createElement('div');
+tarjeta.className='canal';
+
+const nombre=document.createElement('button');
+nombre.textContent='📺 '+c.nombre;
+nombre.style.cssText='background:none;color:white;border:0;text-align:left;flex:1;padding:8px';
+nombre.onclick=()=>{
 const p=document.getElementById('player');
-p.src=url;
+p.src=c.url;
 p.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir este canal');
 };
-zona.appendChild(boton);
-total++;
+
+const estrella=document.createElement('button');
+estrella.className='estrella';
+estrella.textContent=favoritos.includes(c.url)?'★':'☆';
+estrella.setAttribute('aria-label','Añadir o quitar favorito');
+estrella.onclick=()=>cambiarFavorito(c.url);
+
+tarjeta.appendChild(nombre);
+tarjeta.appendChild(estrella);
+zona.appendChild(tarjeta);
+});
+
+if(vista==='Favoritos'&&lista.length===0){
+zona.textContent='Todavía no tienes canales favoritos.';
 }
-}
-}
-document.getElementById('msg').textContent='Canales encontrados: '+total;
 }
 </script>
 </body>
