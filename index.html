@@ -51,6 +51,16 @@ return;
 player.src=url;
 player.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir');
 }
-</script>
+</script>function cargarM3U(){
+const archivo=document.getElementById('lista').files[0];
+if(!archivo)return;
+const lector=new FileReader();
+lector.onload=function(){
+const lineas=lector.result.split(/\r?\n/);
+const canales=lineas.filter(x=>x.startsWith('#EXTINF'));
+document.getElementById('msg').textContent='Canales encontrados: '+canales.length;
+};
+lector.readAsText(archivo);
+}
 </body>
 </html>
