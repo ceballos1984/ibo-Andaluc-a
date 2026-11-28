@@ -34,7 +34,7 @@ jobs:
           cp index.html www/index.html
           npm init -y
           npm install @capacitor/core@6 @capacitor/android@6
-          npm install -D @capacitor/cli@6
+         
           npx cap init "IBO Andalucia" "com.iboandalucia.app" --web-dir www
           npx cap add android
 
