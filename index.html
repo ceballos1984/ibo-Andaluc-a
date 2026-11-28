@@ -106,9 +106,7 @@ estado.textContent='No se pudo conectar: '+e.message+'. Comprueba los datos o lo
 
 async function obtener(tipo){
 const url=servidor+'/player_api.php?username='+encodeURIComponent(usuario)+'&password='+encodeURIComponent(clave)+'&action='+tipo;
-const r=await fetch(url);
-if(!r.ok)throw new Error('Error al obtener '+tipo);
-return await r.json();
+return await peticion(url);
 }
 
 async function cargarCanales(){
