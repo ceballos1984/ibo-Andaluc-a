@@ -6,14 +6,12 @@
 <title>IBO Andalucía</title>
 <style>
 body{margin:0;background:#10131c;color:white;font-family:Arial;text-align:center}
-header{background:#18243a;padding:25px}
+header{background:#18243a;padding:20px}
 h1{color:#00d9a5}
-main{padding:20px}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:#24334d;padding:25px;border-radius:12px}
-section{margin-top:25px;background:#18243a;padding:20px;border-radius:12px}
-input{width:90%;padding:12px;margin:8px}
-button{padding:14px;background:#007f68;color:white;border:0;border-radius:8px;margin:5px}
+main{padding:15px}
+section{margin-top:20px;background:#18243a;padding:15px;border-radius:12px}
+textarea{width:95%;height:160px;background:#24334d;color:white;padding:8px}
+button{padding:14px;background:#007f68;color:white;border:0;border-radius:8px;margin:8px;width:90%}
 video{width:100%;margin-top:15px}
 </style>
 </head>
@@ -23,58 +21,44 @@ video{width:100%;margin-top:15px}
 <p>Tu entretenimiento en un solo lugar</p>
 </header>
 <main>
-<h2>Bienvenido</h2>
-<div class="menu">
-<div class="item">📺 Televisión</div>
-<div class="item">🎬 Películas</div>
-<div class="item">📺 Series</div>
-<div class="item">⭐ Favoritos</div>
-<div class="item">📅 Guía EPG</div>
-</div>
-
 <section>
 <h2>Cargar lista IPTV</h2>
-<input type="file" id="archivoM3U" accept=".m3u,.m3u8">
-<br>
+<p>Pega aquí el contenido de tu lista M3U:</p>
+<textarea id="lista" placeholder="#EXTM3U"></textarea>
 <button onclick="cargarM3U()">Cargar canales</button>
 <div id="canales"></div>
+<p id="msg"></p>
 </section>
-
 <section>
 <h2>Reproductor</h2>
 <video id="player" controls playsinline></video>
-<p id="msg"></p>
 </section>
 </main>
-
-<script src="iptv.js"></script>
 <script>
 function cargarM3U(){
-const archivo=document.getElementById('archivoM3U').files[0];
-if(!archivo){
-document.getElementById('msg').textContent='Selecciona una lista M3U';
-return;
-}
-const lector=new FileReader();
-lector.onload=function(){
-const canales=leerListaM3U(lector.result);
+const texto=document.getElementById('lista').value;
+const lineas=texto.split(/\r?\n/);
 const zona=document.getElementById('canales');
 zona.innerHTML='';
-canales.forEach(c=>{
+let total=0;
+for(let i=0;i<lineas.length;i++){
+if(lineas[i].startsWith('#EXTINF')){
+const nombre=lineas[i].split(',').pop().trim();
+const url=(lineas[i+1]||'').trim();
+if(url && !url.startsWith('#')){
 const boton=document.createElement('button');
-boton.textContent=c.nombre;
-boton.style.display='block';
-boton.style.width='100%';
-boton.onclick=function(){
+boton.textContent=nombre;
+boton.onclick=()=>{
 const p=document.getElementById('player');
-p.src=c.url;
-p.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir este canal');
+p.src=url;
+p.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir');
 };
 zona.appendChild(boton);
-});
-document.getElementById('msg').textContent='Canales encontrados: '+canales.length;
-};
-lector.readAsText(archivo);
+total++;
+}
+}
+}
+document.getElementById('msg').textContent='Canales encontrados: '+total;
 }
 </script>
 </body>
