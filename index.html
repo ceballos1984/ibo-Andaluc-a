@@ -57,7 +57,21 @@ let favoritos=[];
 let servidor='';
 let usuario='';
 let clave='';
+async function peticion(url){
+const http=window.Capacitor?.Plugins?.CapacitorHttp;
 
+if(http){
+const respuesta=await http.get({url:url});
+if(respuesta.status<200||respuesta.status>=300){
+throw new Error('Error HTTP '+respuesta.status);
+}
+return respuesta.data;
+}
+
+const respuesta=await fetch(url);
+if(!respuesta.ok)throw new Error('Error HTTP '+respuesta.status);
+return await respuesta.json();
+}
 async function conectar(){
 servidor=document.getElementById('servidor').value.trim().replace(/\/+$/,'');
 usuario=document.getElementById('usuario').value.trim();
