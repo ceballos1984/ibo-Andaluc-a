@@ -5,36 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IBO Andalucía</title>
 <style>
-body{margin:0;background:#10131c;color:white;font-family:Arial;text-align:center}
-header{background:#18243a;padding:20px}
-h1{color:#00d9a5}
-main{padding:15px}
-section{margin-top:20px;background:#18243a;padding:15px;border-radius:12px}
-textarea{width:95%;height:160px;background:#24334d;color:white;padding:8px}
-button{padding:14px;background:#007f68;color:white;border:0;border-radius:8px;margin:8px;width:90%}
-video{width:100%;margin-top:15px}
+*{box-sizing:border-box}
+body{margin:0;background:#090e19;color:white;font-family:Arial}
+header{height:75px;background:#111c30;display:flex;align-items:center;padding:20px;justify-content:space-between}
+h1{color:#00d9a5;margin:0;font-size:25px}
+main{display:flex;min-height:calc(100vh - 75px)}
+nav{width:190px;background:#111827;padding:15px}
+nav button{width:100%;margin:7px 0;padding:16px;text-align:left;background:#202d43;color:white;border:0;border-radius:8px;font-size:15px}
+nav button:focus,button:hover{background:#007f68}
+.content{flex:1;padding:20px;min-width:0}
+h2{color:#00d9a5}
+textarea{width:100%;height:100px;background:#17243a;color:white;padding:12px;border:1px solid #34445e;border-radius:8px}
+.action{background:#007f68;color:white;border:0;padding:13px 20px;border-radius:8px;margin:10px 0}
+#canales{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.canal{background:#202d43;color:white;border:0;border-radius:8px;padding:18px;text-align:left}
+video{width:100%;max-height:65vh;background:black;margin-top:15px;border-radius:10px}
+#msg{color:#00d9a5}
+@media(max-width:600px){
+main{display:block}
+nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+nav button{margin:0}
+.content{padding:12px}
+}
 </style>
 </head>
 <body>
 <header>
 <h1>IBO ANDALUCÍA</h1>
-<p>Tu entretenimiento en un solo lugar</p>
+<span>MI IPTV</span>
 </header>
 <main>
-<section>
-<h2>Cargar lista IPTV</h2>
-<p>Pega aquí el contenido de tu lista M3U:</p>
+<nav>
+<button onclick="mostrar('inicio')">🏠 Inicio</button>
+<button onclick="mostrar('tv')">📺 Televisión</button>
+<button onclick="mostrar('peliculas')">🎬 Películas</button>
+<button onclick="mostrar('series')">📚 Series</button>
+<button onclick="mostrar('favoritos')">⭐ Favoritos</button>
+<button onclick="mostrar('epg')">📅 Guía TV</button>
+</nav>
+<div class="content">
+<h2 id="titulo">Bienvenido a IBO Andalucía</h2>
+<p>Carga tu lista IPTV para comenzar.</p>
 <textarea id="lista" placeholder="#EXTM3U"></textarea>
-<button onclick="cargarM3U()">Cargar canales</button>
-<div id="canales"></div>
+<br>
+<button class="action" onclick="cargarM3U()">Cargar lista IPTV</button>
 <p id="msg"></p>
-</section>
-<section>
-<h2>Reproductor</h2>
+<div id="canales"></div>
 <video id="player" controls playsinline></video>
-</section>
+</div>
 </main>
 <script>
+function mostrar(seccion){
+const nombres={inicio:'Inicio',tv:'Televisión',peliculas:'Películas',series:'Series',favoritos:'Favoritos',epg:'Guía TV'};
+document.getElementById('titulo').textContent=nombres[seccion];
+}
 function cargarM3U(){
 const texto=document.getElementById('lista').value;
 const lineas=texto.split(/\r?\n/);
@@ -47,11 +71,12 @@ const nombre=lineas[i].split(',').pop().trim();
 const url=(lineas[i+1]||'').trim();
 if(url && !url.startsWith('#')){
 const boton=document.createElement('button');
-boton.textContent=nombre;
+boton.className='canal';
+boton.textContent='📺 '+nombre;
 boton.onclick=()=>{
 const p=document.getElementById('player');
 p.src=url;
-p.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir');
+p.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir este canal');
 };
 zona.appendChild(boton);
 total++;
