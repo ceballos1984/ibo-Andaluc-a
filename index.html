@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBO Andalucía</title>
+<style>
+body{margin:0;background:#10131c;color:white;font-family:Arial;text-align:center}
+header{background:#18243a;padding:25px}
+h1{color:#00d9a5}
+main{padding:20px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:#24334d;padding:25px;border-radius:12px}
+section{margin-top:25px;background:#18243a;padding:20px;border-radius:12px}
+input{width:90%;padding:12px;margin:8px}
+button{padding:14px;background:#007f68;color:white;border:0;border-radius:8px}
+video{width:100%;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>IBO ANDALUCÍA</h1>
+<p>Tu entretenimiento en un solo lugar</p>
+</header>
+<main>
+<h2>Bienvenido</h2>
+<div class="menu">
+<div class="item">📺 Televisión</div>
+<div class="item">🎬 Películas</div>
+<div class="item">📺 Series</div>
+<div class="item">⭐ Favoritos</div>
+<div class="item">📅 Guía EPG</div>
+</div>
+<section>
+<h2>Reproductor de prueba</h2>
+<input id="url" placeholder="Dirección del vídeo">
+<br>
+<button onclick="playVideo()">Reproducir</button>
+<video id="player" controls playsinline></video>
+<p id="msg"></p>
+</section>
+</main>
+<script>
+function playVideo(){
+let url=document.getElementById('url').value.trim();
+let player=document.getElementById('player');
+if(!url){document.getElementById('msg').textContent='Introduce una dirección';return;}
+player.src=url;
+player.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir el vídeo');
+}
+</script>
+</body>
+</html>
