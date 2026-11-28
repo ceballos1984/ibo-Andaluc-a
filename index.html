@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,254 +7,168 @@
 <title>IBO Andalucía</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{background:#101a2b;padding:20px;border-bottom:1px solid #26344a}
-.logo{font-size:26px;font-weight:bold;color:#00e0a4}
-.logo span{color:white}
-main{display:flex;min-height:90vh}
-nav{width:210px;background:#101827;padding:15px}
-nav button{display:block;width:100%;padding:15px;margin-bottom:8px;background:#18263b;color:white;border:0;border-radius:9px;text-align:left}
-nav button:focus,nav button:hover{background:#087e68}
-.content{flex:1;padding:22px;min-width:0}
-h2{color:#00e0a4}
-.panel{background:#111c2e;padding:16px;border-radius:12px;margin-bottom:20px}
-textarea{width:100%;height:100px;background:#080f1d;color:white;border:1px solid #35445c;border-radius:8px;padding:12px}
-.action{background:#00a982;color:#061a17;border:0;border-radius:8px;padding:13px;margin-top:10px;font-weight:bold}
-#msg{color:#00e0a4}
-#grupos{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
-.grupo{background:#18263b;color:white;border:1px solid #34445c;border-radius:20px;padding:10px 15px}
-#canales,#peliculas,#series{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px}
-.canal{display:flex;align-items:center;justify-content:space-between;background:#142137;border:1px solid #263750;border-radius:10px;padding:12px}
-.nombre{background:none;color:white;border:0;text-align:left;flex:1;padding:8px}
-.estrella{background:#263750;color:#ffd700;border:0;border-radius:7px;padding:8px;font-size:21px}
-.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#202d43}
-.tarjeta{background:#142137;border:1px solid #263750;border-radius:10px;overflow:hidden}
-.nombreP{display:block;width:100%;background:none;color:white;border:0;padding:10px;text-align:left}
-.favP{background:#263750;border:0;color:#ffd700;padding:10px;width:100%;font-size:18px}
-video{width:100%;max-height:55vh;background:black;border-radius:10px;margin-top:20px}
-@media(max-width:650px){
-main{display:block}
-nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
-nav button{margin:0;padding:12px 7px;font-size:13px}
-.content{padding:14px}
-}
+body{margin:0;background:#071719;color:white;font-family:Arial}
+header{background:#102e30;padding:20px;text-align:center;border-bottom:2px solid #16a085}
+header h1{color:#39d6b0;margin:0}
+main{padding:18px;max-width:900px;margin:auto}
+input{display:block;width:100%;padding:14px;margin:10px 0;background:#10292c;border:1px solid #28756c;border-radius:7px;color:white}
+button{padding:12px;background:#07866f;color:white;border:0;border-radius:7px;margin:5px;cursor:pointer}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#0c2225;padding:10px}
+#estado{color:#7ee6c9;margin:15px 0}
+#contenido{display:flex;flex-wrap:wrap;gap:12px;margin-top:15px}
+.card{background:#10292c;border:1px solid #20534f;border-radius:9px;padding:12px;width:150px;text-align:center}
+.card img{width:100%;height:130px;object-fit:contain}
+video{width:100%;max-height:420px;background:black;margin-top:20px}
+.oculto{display:none}
 </style>
 </head>
 <body>
-<header><div class="logo">IBO <span>ANDALUCÍA</span></div></header>
+<header>
+<h1>IBO ANDALUCÍA</h1>
+<p>Tu entretenimiento en un solo lugar</p>
+</header>
+
 <main>
+<section id="login">
+<h2>Acceso IPTV</h2>
+<p>Introduce los datos de tu proveedor:</p>
+<input id="servidor" value="http://31.43.191.125:8080" placeholder="Servidor">
+<input id="usuario" placeholder="Usuario">
+<input id="clave" type="password" placeholder="Contraseña">
+<button onclick="conectar()">Conectar</button>
+</section>
+
+<section id="app" class="oculto">
 <nav>
-<button onclick="mostrar('Inicio')">🏠 Inicio</button>
 <button onclick="mostrar('Televisión')">📺 Televisión</button>
 <button onclick="mostrar('Películas')">🎬 Películas</button>
 <button onclick="mostrar('Series')">📚 Series</button>
 <button onclick="mostrar('Favoritos')">⭐ Favoritos</button>
-<button onclick="mostrar('Guía TV')">📅 Guía TV</button>
 </nav>
-<section class="content">
-<h2 id="titulo">Bienvenido a IBO Andalucía</h2>
-<div class="panel">
-<p>📡 Carga tu lista IPTV M3U</p>
-<textarea id="lista" placeholder="Pega aquí tu lista M3U"></textarea>
-<button class="action" onclick="cargarM3U()">Cargar lista IPTV</button>
-<p id="msg"></p>
-</div>
-<div id="grupos"></div>
-<div id="canales"></div>
-<div id="peliculas"></div>
-<div id="series"></div>
-<video id="player" controls playsinline></video>
+<h2 id="titulo">Televisión</h2>
+<div id="estado"></div>
+<div id="contenido"></div>
+<video id="reproductor" controls playsinline></video>
 </section>
 </main>
+
 <script>
 let canales=[];
-let peliculas=[];
-let series=[];
-let grupoActual='Todos';
-let vista='Inicio';
-let favoritos=JSON.parse(localStorage.getItem('iboFavoritos')||'[]');
+let favoritos=[];
+let servidor='';
+let usuario='';
+let clave='';
 
-function mostrar(nombre){
-vista=nombre;
-document.getElementById('titulo').textContent=nombre;
-limpiar();
+async function conectar(){
+servidor=document.getElementById('servidor').value.trim().replace(/\/+$/,'');
+usuario=document.getElementById('usuario').value.trim();
+clave=document.getElementById('clave').value;
 
-if(nombre==='Películas'){
-mostrarCatalogo(peliculas,'peliculas');
-}else if(nombre==='Series'){
-mostrarCatalogo(series,'series');
-}else if(nombre==='Favoritos'){
-mostrarFavoritos();
-}else if(nombre==='Televisión'||nombre==='Inicio'){
-grupoActual='Todos';
-mostrarGrupos();
-mostrarCanales();
-}else{
-document.getElementById('msg').textContent='Esta sección estará disponible próximamente.';
+if(!servidor||!usuario||!clave){
+alert('Completa servidor, usuario y contraseña');
+return;
+}
+
+const estado=document.getElementById('estado');
+estado.textContent='Conectando con el servidor...';
+
+try{
+const url=servidor+'/player_api.php?username='+encodeURIComponent(usuario)+'&password='+encodeURIComponent(clave);
+const respuesta=await fetch(url);
+if(!respuesta.ok)throw new Error('Respuesta HTTP '+respuesta.status);
+const datos=await respuesta.json();
+
+if(datos.user_info && datos.user_info.auth==0){
+throw new Error('Usuario o contraseña no válidos');
+}
+
+document.getElementById('login').classList.add('oculto');
+document.getElementById('app').classList.remove('oculto');
+estado.textContent='Conexión realizada. Cargando canales...';
+await cargarCanales();
+}catch(e){
+estado.textContent='No se pudo conectar: '+e.message+'. Comprueba los datos o los permisos CORS del servidor.';
 }
 }
 
-function limpiar(){
-['grupos','canales','peliculas','series'].forEach(id=>{
-document.getElementById(id).innerHTML='';
-});
+async function obtener(tipo){
+const url=servidor+'/player_api.php?username='+encodeURIComponent(usuario)+'&password='+encodeURIComponent(clave)+'&action='+tipo;
+const r=await fetch(url);
+if(!r.ok)throw new Error('Error al obtener '+tipo);
+return await r.json();
 }
 
-function cargarM3U(){
-const lineas=document.getElementById('lista').value.split(/\r?\n/);
-canales=[];
-peliculas=[];
-series=[];
-
-for(let i=0;i<lineas.length;i++){
-if(lineas[i].trim().startsWith('#EXTINF')){
-const info=lineas[i];
-const nombre=info.split(',').pop().trim();
-const grupo=(info.match(/group-title="([^"]*)"/i)||[])[1]||'Otros';
-const logo=(info.match(/tvg-logo="([^"]*)"/i)||[])[1]||'';
-const url=(lineas[i+1]||'').trim();
-
-if(url&&!url.startsWith('#')){
-const elemento={nombre,grupo,logo,url};
-
-if(/pel[ií]culas?|movies|cine|vod/i.test(grupo)){
-peliculas.push(elemento);
-}else if(/series?/i.test(grupo)){
-series.push(elemento);
-}else{
-canales.push(elemento);
-}
-}
+async function cargarCanales(){
+try{
+const [lista,categorias]=await Promise.all([
+obtener('get_live_streams'),
+obtener('get_live_categories')
+]);
+canales=lista.map(c=>({
+nombre:c.name,
+grupo:(categorias.find(g=>String(g.category_id)===String(c.category_id))||{}).category_name||'Otros',
+logo:c.stream_icon||'',
+url:servidor+'/live/'+encodeURIComponent(usuario)+'/'+encodeURIComponent(clave)+'/'+c.stream_id+'.m3u8',
+tipo:'Televisión'
+}));
+document.getElementById('estado').textContent=canales.length+' canales cargados.';
+mostrar('Televisión');
+}catch(e){
+document.getElementById('estado').textContent='Error cargando canales: '+e.message;
 }
 }
 
-vista='Televisión';
-grupoActual='Todos';
-limpiar();
-document.getElementById('titulo').textContent='Televisión';
-mostrarGrupos();
-mostrarCanales();
-document.getElementById('msg').textContent=
-'Canales: '+canales.length+' | Películas: '+peliculas.length+' | Series: '+series.length;
-}
-
-function mostrarGrupos(){
-const zona=document.getElementById('grupos');
+function mostrar(tipo){
+document.getElementById('titulo').textContent=tipo;
+const zona=document.getElementById('contenido');
 zona.innerHTML='';
-const grupos=['Todos',...new Set(canales.map(c=>c.grupo))];
-grupos.forEach(g=>{
-const b=document.createElement('button');
-b.className='grupo';
-b.textContent=g;
-b.onclick=()=>{
-grupoActual=g;
-vista='Televisión';
-mostrarCanales();
-};
-zona.appendChild(b);
-});
-}
+let lista=canales;
 
-function guardarFavoritos(){
-localStorage.setItem('iboFavoritos',JSON.stringify(favoritos));
-}
+if(tipo==='Favoritos')lista=favoritos;
+else lista=canales.filter(c=>c.tipo===tipo);
 
-function cambiarFavorito(url){
-if(favoritos.includes(url)){
-favoritos=favoritos.filter(x=>x!==url);
-}else{
-favoritos.push(url);
-}
-guardarFavoritos();
-if(vista==='Favoritos')mostrarFavoritos();
-else if(vista==='Películas')mostrarCatalogo(peliculas,'peliculas');
-else if(vista==='Series')mostrarCatalogo(series,'series');
-else mostrarCanales();
-}
-
-function reproducir(url){
-const p=document.getElementById('player');
-p.src=url;
-p.play().catch(()=>{
-document.getElementById('msg').textContent='No se pudo reproducir este contenido.';
-});
-}
-
-function mostrarCanales(){
-const zona=document.getElementById('canales');
-zona.innerHTML='';
-const lista=canales.filter(c=>grupoActual==='Todos'||c.grupo===grupoActual);
-
-lista.forEach(c=>{
-const tarjeta=document.createElement('div');
-tarjeta.className='canal';
-
-const nombre=document.createElement('button');
-nombre.className='nombre';
-nombre.textContent='📺 '+c.nombre;
-nombre.onclick=()=>reproducir(c.url);
-
-const estrella=document.createElement('button');
-estrella.className='estrella';
-estrella.textContent=favoritos.includes(c.url)?'★':'☆';
-estrella.onclick=()=>cambiarFavorito(c.url);
-
-tarjeta.append(nombre,estrella);
-zona.appendChild(tarjeta);
-});
-}
-
-function mostrarCatalogo(lista,id){
-const zona=document.getElementById(id);
-zona.innerHTML='';
-
-if(lista.length===0){
-zona.textContent='No se encontraron contenidos en esta categoría.';
+if(!lista.length){
+zona.textContent='No hay contenido disponible en esta sección.';
 return;
 }
 
 lista.forEach(c=>{
-const tarjeta=document.createElement('div');
-tarjeta.className='tarjeta';
-
+const card=document.createElement('div');
+card.className='card';
+if(c.logo){
 const img=document.createElement('img');
-img.className='poster';
-img.alt=c.nombre;
-if(c.logo)img.src=c.logo;
+img.src=c.logo;
+img.onerror=()=>img.style.display='none';
+card.appendChild(img);
+}
+const nombre=document.createElement('p');
+nombre.textContent=c.nombre;
+card.appendChild(nombre);
 
-const nombre=document.createElement('button');
-nombre.className='nombreP';
-nombre.textContent='▶ '+c.nombre;
-nombre.onclick=()=>reproducir(c.url);
+const play=document.createElement('button');
+play.textContent='▶ Ver';
+play.onclick=()=>reproducir(c.url);
+card.appendChild(play);
 
-const estrella=document.createElement('button');
-estrella.className='favP';
-estrella.textContent=favoritos.includes(c.url)?'★ Favorito':'☆ Favorito';
-estrella.onclick=()=>cambiarFavorito(c.url);
-
-tarjeta.append(img,nombre,estrella);
-zona.appendChild(tarjeta);
+const fav=document.createElement('button');
+fav.textContent='☆';
+fav.onclick=()=>{
+if(favoritos.some(f=>f.url===c.url)){
+favoritos=favoritos.filter(f=>f.url!==c.url);
+}else favoritos.push(c);
+fav.textContent=favoritos.some(f=>f.url===c.url)?'⭐':'☆';
+};
+card.appendChild(fav);
+zona.appendChild(card);
 });
 }
 
-function mostrarFavoritos(){
-const zona=document.getElementById('canales');
-zona.innerHTML='';
-
-const lista=[...canales,...peliculas,...series]
-.filter(c=>favoritos.includes(c.url));
-
-lista.forEach(c=>{
-const b=document.createElement('button');
-b.className='canal';
-b.textContent='⭐ '+c.nombre;
-b.onclick=()=>reproducir(c.url);
-zona.appendChild(b);
-});
-
-if(lista.length===0)zona.textContent='Todavía no tienes favoritos.';
+function reproducir(url){
+const video=document.getElementById('reproductor');
+video.src=url;
+video.play().catch(()=>{});
+video.scrollIntoView({behavior:'smooth'});
 }
 </script>
 </body>
 </html>
-
