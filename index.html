@@ -44,9 +44,12 @@ video{width:100%;margin-top:15px}
 function playVideo(){
 let url=document.getElementById('url').value.trim();
 let player=document.getElementById('player');
-if(!url){document.getElementById('msg').textContent='Introduce una dirección';return;}
+if(!url){
+document.getElementById('msg').textContent='Introduce una dirección';
+return;
+}
 player.src=url;
-player.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir el vídeo');
+player.play().catch(()=>document.getElementById('msg').textContent='No se pudo reproducir');
 }
 </script>
 </body>
