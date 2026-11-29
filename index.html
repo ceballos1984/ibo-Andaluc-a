@@ -1,303 +1,295 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d0a">
-<title>IBO ANDALUCÍA</title>
-<style>
-:root {
-  --bg:#080d0a;
-  --panel:#111b14;
-  --green:#39f477;
-  --green2:#13b957;
-  --white:#f5fff7;
-  --muted:#9bb2a0;
-}
-* { box-sizing:border-box }
-body {
-  margin:0;
-  background:radial-gradient(ellipse at top,#163321 0%,var(--bg) 55%);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-header {
-  padding:30px 15px 20px;
-  text-align:center;
-  border-bottom:1px solid #245b35;
-  background:#080d0aee;
-}
-.logo {
-  font-size:clamp(28px,6vw,48px);
-  font-weight:900;
-  letter-spacing:3px;
-  color:var(--green);
-  text-shadow:0 0 12px #39f47788;
-}
-.slogan {
-  color:white;
-  letter-spacing:5px;
-  font-size:12px;
-  margin-top:9px;
-}
-main {max-width:1100px;margin:auto;padding:20px}
-h2 {color:var(--green)}
-input {
-  width:100%;
-  padding:15px;
-  margin:8px 0;
-  background:#101a13;
-  border:1px solid #28613a;
-  border-radius:9px;
-  color:white;
-  font-size:16px;
-}
-button {
-  background:linear-gradient(135deg,#39f477,#13a94e);
-  color:#061109;
-  border:0;
-  border-radius:9px;
-  padding:13px 17px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:active {transform:scale(.97)}
-.primary {width:100%;margin-top:12px}
-nav {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
-  gap:10px;
-  margin:20px 0;
-}
-nav button {
-  min-height:65px;
-  background:#14251a;
-  color:var(--green);
-  border:1px solid #28613a;
-}
-nav button.active {
-  background:var(--green);
-  color:#061109;
-}
-#contenido {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
-  gap:13px;
-  margin-top:18px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid #23452d;
-  border-radius:12px;
-  padding:12px;
-  text-align:center;
-  min-width:0;
-}
-.card img {
-  width:100%;
-  height:105px;
-  object-fit:contain;
-}
-.card p {
-  overflow-wrap:anywhere;
-  min-height:35px;
-}
-.card button {padding:9px;margin:3px}
-#estado {color:var(--green);margin:15px 0}
-video {
-  display:block;
-  width:100%;
-  max-height:65vh;
-  background:black;
-  border-radius:12px;
-  margin:20px 0;
-}
-.oculto {display:none!important}
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
-@media(min-width:700px) {
-  main {padding:30px}
-  #contenido {grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBO ANDALUCÍA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #050805;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .contenedor {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      padding: 25px 20px;
+    }
+    header {
+      text-align: center;
+      padding: 25px 0;
+    }
+    .logo {
+      color: #39ff14;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px #39ff14;
+    }
+    .lema {
+      color: #ccc;
+      margin-top: 9px;
+      letter-spacing: 3px;
+    }
+    h2 {
+      color: #39ff14;
+      text-align: center;
+      margin-top: 25px;
+    }
+    input {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin: 13px 0;
+      background: #111811;
+      color: white;
+      border: 1px solid #39ff14;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 9px;
+      background: #39ff14;
+      color: #001000;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: .5;
+    }
+    #estadoLogin {
+      color: #39ff14;
+      text-align: center;
+      margin-top: 18px;
+      overflow-wrap: anywhere;
+    }
+    .oculto { display: none; }
+    .menu button {
+      background: #111811;
+      color: #39ff14;
+      border: 1px solid #39ff14;
+      margin-top: 9px;
+    }
+    .canal {
+      background: #111811;
+      border: 1px solid #286b20;
+      padding: 13px;
+      margin: 8px 0;
+      border-radius: 8px;
+    }
+    .aviso {
+      color: #aaa;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
 </head>
 <body>
+  <div class="contenedor">
+    <header>
+      <div class="logo">IBO ANDALUCÍA</div>
+      <div class="lema">SIEMPRE CONTIGO</div>
+    </header>
 
-<header>
-  <div class="logo">IBO ANDALUCÍA</div>
-  <div class="slogan">SIEMPRE CONTIGO</div>
-</header>
+    <section id="login">
+      <h2>INICIAR SESIÓN</h2>
 
-<main>
-<section id="login">
-  <h2>Bienvenido</h2>
-  <p>Conecta con tu proveedor IPTV autorizado.</p>
-  <input id="servidor" type="url" placeholder="URL del servidor">
-  <input id="usuario" placeholder="Usuario">
-  <input id="clave" type="password" placeholder="Contraseña">
-  <button class="primary" onclick="conectar()">CONECTAR</button>
-</section>
+      <input id="servidor" type="url"
+        placeholder="URL del servidor (http:// o https://)">
+      <input id="usuario" type="text"
+        placeholder="Usuario">
+      <input id="clave" type="password"
+        placeholder="Contraseña">
 
-<section id="app" class="oculto">
-  <nav id="menu">
-    <button class="active" onclick="mostrar('Televisión',this)">📺 TV EN DIRECTO</button>
-    <button onclick="mostrar('Películas',this)">🎬 CINE</button>
-    <button onclick="mostrar('Series',this)">📚 SERIES</button>
-    <button onclick="mostrar('Deportes',this)">⚽ DEPORTES</button>
-    <button onclick="mostrar('Infantil',this)">🧸 INFANTIL</button>
-    <button onclick="mostrar('EPG',this)">📅 GUÍA EPG</button>
-    <button onclick="mostrar('Favoritos',this)">⭐ FAVORITOS</button>
-    <button onclick="mostrar('Ajustes',this)">⚙️ AJUSTES</button>
-  </nav>
+      <button id="botonConectar" type="button">
+        CONECTAR
+      </button>
 
-  <h2 id="titulo">TV EN DIRECTO</h2>
-  <div id="estado"></div>
-  <div id="contenido"></div>
-  <video id="reproductor" controls playsinline></video>
-</section>
-</main>
+      <div id="estadoLogin" role="status">
+        Introduce tus datos para conectar.
+      </div>
+    </section>
 
-<footer>IBO ANDALUCÍA · SIEMPRE CONTIGO</footer>
+    <section id="app" class="oculto">
+      <h2>BIENVENIDO</h2>
+
+      <div class="menu">
+        <button onclick="cargarCanales()">TELEVISIÓN EN DIRECTO</button>
+        <button onclick="mostrarAviso('Películas')">PELÍCULAS</button>
+        <button onclick="mostrarAviso('Series')">SERIES</button>
+        <button onclick="mostrarAviso('Deportes')">DEPORTES</button>
+        <button onclick="mostrarAviso('Infantil')">INFANTIL</button>
+        <button onclick="mostrarAviso('Guía EPG')">GUÍA EPG</button>
+        <button onclick="cerrarSesion()">CERRAR SESIÓN</button>
+      </div>
+
+      <div id="estadoApp"></div>
+      <div id="listaCanales"></div>
+    </section>
+
+    <div class="aviso">IBO ANDALUCÍA · SIEMPRE CONTIGO</div>
+  </div>
 
 <script>
-let canales=[];
-let favoritos=[];
-let servidor='',usuario='',clave='';
+'use strict';
 
-async function peticion(url) {
-  const r=await fetch(url);
-  if(!r.ok) throw new Error('Error HTTP '+r.status);
-  return r.json();
+let servidor = '';
+let usuario = '';
+let clave = '';
+let canales = [];
+
+const elemento = id => document.getElementById(id);
+
+function mostrarEstado(mensaje) {
+  elemento('estadoLogin').textContent = mensaje;
 }
 
-function api(action) {
-  return servidor+'/player_api.php?username='+
-    encodeURIComponent(usuario)+'&password='+
-    encodeURIComponent(clave)+'&action='+action;
+function crearUrl(action = '') {
+  const url = servidor + '/player_api.php';
+  const parametros = new URLSearchParams({
+    username: usuario,
+    password: clave
+  });
+
+  if (action) parametros.set('action', action);
+  return url + '?' + parametros.toString();
+}
+
+async function peticion(url) {
+  const controlador = new AbortController();
+  const temporizador = setTimeout(() => controlador.abort(), 15000);
+
+  try {
+    const respuesta = await fetch(url, {
+      method: 'GET',
+      signal: controlador.signal
+    });
+
+    if (!respuesta.ok) {
+      throw new Error('Error HTTP ' + respuesta.status);
+    }
+
+    return await respuesta.json();
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      throw new Error('Tiempo de espera agotado. Comprueba el servidor.');
+    }
+    throw error;
+  } finally {
+    clearTimeout(temporizador);
+  }
 }
 
 async function conectar() {
-  servidor=document.getElementById('servidor').value.trim().replace(/\/+$/,'');
-  usuario=document.getElementById('usuario').value.trim();
-  clave=document.getElementById('clave').value;
-  const estado=document.getElementById('estado');
+  const boton = elemento('botonConectar');
 
-  if(!servidor||!usuario||!clave) {
-    alert('Completa los tres campos.');
+  servidor = elemento('servidor').value.trim().replace(/\/+$/, '');
+  usuario = elemento('usuario').value.trim();
+  clave = elemento('clave').value;
+
+  if (!servidor || !usuario || !clave) {
+    mostrarEstado('Completa los tres campos.');
     return;
   }
 
-  estado.textContent='Conectando...';
+  if (!/^https?:\/\//i.test(servidor)) {
+    mostrarEstado('La dirección debe empezar por http:// o https://');
+    return;
+  }
+
+  boton.disabled = true;
+  mostrarEstado('Conectando con el servidor...');
 
   try {
-    const datos=await peticion(api('get_live_streams').replace(
-      '&action=get_live_streams',''
-    ));
-    if(datos.user_info && Number(datos.user_info.auth)===0)
-      throw new Error('Credenciales no válidas');
+    const datos = await peticion(crearUrl());
 
-    document.getElementById('login').classList.add('oculto');
-    document.getElementById('app').classList.remove('oculto');
+    if (!datos || !datos.user_info) {
+      throw new Error('El servidor no ha devuelto datos de acceso válidos.');
+    }
+
+    if (Number(datos.user_info.auth) !== 1) {
+      throw new Error('Usuario o contraseña incorrectos.');
+    }
+
+    mostrarEstado('Conexión correcta. Cargando canales...');
+
+    elemento('login').classList.add('oculto');
+    elemento('app').classList.remove('oculto');
+
     await cargarCanales();
-  } catch(e) {
-    estado.textContent='No se pudo conectar: '+e.message;
+
+  } catch (error) {
+    mostrarEstado('No se pudo conectar: ' + error.message);
+  } finally {
+    boton.disabled = false;
   }
 }
 
 async function cargarCanales() {
-  const estado=document.getElementById('estado');
-  estado.textContent='Cargando canales...';
+  const lista = elemento('listaCanales');
+  elemento('estadoApp').textContent = 'Cargando canales...';
+  lista.innerHTML = '';
+
   try {
-    const lista=await peticion(api('get_live_streams'));
-    canales=lista.map(c=>({
-      nombre:c.name,
-      logo:c.stream_icon||'',
-      grupo:String(c.category_id||''),
-      tipo:'Televisión',
-      url:servidor+'/live/'+encodeURIComponent(usuario)+'/'+
-        encodeURIComponent(clave)+'/'+c.stream_id+'.ts'
-    }));
-    estado.textContent=canales.length+' canales disponibles.';
-    mostrar('Televisión');
-  } catch(e) {
-    estado.textContent='Error cargando canales: '+e.message;
-  }
-}
+    canales = await peticion(crearUrl('get_live_streams'));
 
-function mostrar(tipo,boton) {
-  document.getElementById('titulo').textContent=tipo.toUpperCase();
-  document.querySelectorAll('#menu button').forEach(b=>b.classList.remove('active'));
-  if(boton) boton.classList.add('active');
-
-  const zona=document.getElementById('contenido');
-  zona.innerHTML='';
-
-  if(tipo==='Ajustes') {
-    zona.textContent='Ajustes de la aplicación. Configuración de acceso y preferencias.';
-    return;
-  }
-  if(tipo==='EPG') {
-    zona.textContent='La guía de programación estará disponible cuando se conecte la información EPG del proveedor.';
-    return;
-  }
-
-  let lista=tipo==='Favoritos'
-    ? favoritos
-    : canales.filter(c=>c.tipo===tipo);
-
-  if(!lista.length) {
-    zona.textContent='No hay contenido disponible en esta sección.';
-    return;
-  }
-
-  lista.forEach(c=>{
-    const card=document.createElement('article');
-    card.className='card';
-
-    if(c.logo) {
-      const img=document.createElement('img');
-      img.src=c.logo;
-      img.alt='';
-      img.onerror=()=>img.remove();
-      card.appendChild(img);
+    if (!Array.isArray(canales)) {
+      throw new Error('El servidor no ha devuelto una lista de canales.');
     }
 
-    const nombre=document.createElement('p');
-    nombre.textContent=c.nombre;
-    card.appendChild(nombre);
+    elemento('estadoApp').textContent =
+      'Canales encontrados: ' + canales.length;
 
-    const play=document.createElement('button');
-    play.textContent='▶ VER';
-    play.onclick=()=>reproducir(c.url);
-    card.appendChild(play);
+    canales.forEach(canal => {
+      const tarjeta = document.createElement('div');
+      tarjeta.className = 'canal';
+      tarjeta.textContent = canal.name || 'Canal';
+      lista.appendChild(tarjeta);
+    });
 
-    const fav=document.createElement('button');
-    fav.textContent=favoritos.some(f=>f.url===c.url)?'⭐':'☆';
-    fav.onclick=()=>{
-      if(favoritos.some(f=>f.url===c.url))
-        favoritos=favoritos.filter(f=>f.url!==c.url);
-      else favoritos.push(c);
-      fav.textContent=favoritos.some(f=>f.url===c.url)?'⭐':'☆';
-    };
-    card.appendChild(fav);
-    zona.appendChild(card);
-  });
+  } catch (error) {
+    elemento('estadoApp').textContent =
+      'Error al cargar canales: ' + error.message;
+  }
 }
 
-function reproducir(url) {
-  const video=document.getElementById('reproductor');
-  video.src=url;
-  video.play().catch(()=> {
-    document.getElementById('estado').textContent=
-      'No se pudo iniciar el vídeo. Comprueba el formato y la compatibilidad del flujo.';
-  });
-  video.scrollIntoView({behavior:'smooth'});
+function mostrarAviso(seccion) {
+  elemento('estadoApp').textContent =
+    seccion + ': sección pendiente de implementar.';
 }
+
+function cerrarSesion() {
+  usuario = '';
+  clave = '';
+  servidor = '';
+  canales = [];
+
+  elemento('listaCanales').innerHTML = '';
+  elemento('estadoApp').textContent = '';
+  elemento('servidor').value = '';
+  elemento('usuario').value = '';
+  elemento('clave').value = '';
+
+  elemento('app').classList.add('oculto');
+  elemento('login').classList.remove('oculto');
+  mostrarEstado('Sesión cerrada.');
+}
+
+elemento('botonConectar').addEventListener('click', conectar);
+
+window.addEventListener('error', function(evento) {
+  mostrarEstado('Error de la aplicación: ' + evento.message);
+});
 </script>
 </body>
 </html>
